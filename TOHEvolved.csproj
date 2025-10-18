@@ -1,0 +1,41 @@
+ <Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net6.0</TargetFramework>
+		<LangVersion>latest</LangVersion>
+		<GenerateAssemblyFileVersionAttribute>false</GenerateAssemblyFileVersionAttribute>
+		<GenerateAssemblyInformationalVersionAttribute>false</GenerateAssemblyInformationalVersionAttribute>
+		<GenerateAssemblyVersionAttribute>false</GenerateAssemblyVersionAttribute>
+		<Version>1.0.0</Version>
+		<Description>Reviving TOHE with better base</Description>
+		<Authors>MargaretTheFool, Pietro</Authors>
+	</PropertyGroup>
+
+	 <ItemGroup>
+		 <EmbeddedResource Include="Resources\**\*.*" />
+	 </ItemGroup>
+  <ItemGroup>
+      <Reference Include="VentFrameworkContinued">
+          <HintPath>$(AmongUsDirectory)\BepInEx\plugins\VentFrameworkContinued.dll</HintPath>
+          <Private>False</Private>
+      </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Modules\" />
+    <Folder Include="Patches\" />
+    <Folder Include="Resources\" />
+    <Folder Include="Roles\" />
+  </ItemGroup>
+	<Import Project="AmongUs.props" />
+
+	 <PropertyGroup>
+		 <!-- Replace this with your Among Us Directory \/\/\/ -->
+		 <AmongUsDirectory>E:\AMONG US MODS\TOHEvolved</AmongUsDirectory>
+	 </PropertyGroup>
+	 <PropertyGroup Condition="!Exists('$(AmongUsDirectory)')">
+		 <!-- This is the default Steam Among Us Directory -->
+		 <AmongUsDirectory>C:\Program Files (x86)\Steam\steamapps\common\Among Us</AmongUsDirectory>
+	 </PropertyGroup>
+	 <Target Name="Copy" AfterTargets="Build" Condition="'$(AmongUsDirectory)' != ''">
+		 <Copy SourceFiles="$(OutputPath)$(AssemblyName).dll" DestinationFolder="$(AmongUsDirectory)/BepInEx/plugins/" />
+	 </Target>
+</Project>
